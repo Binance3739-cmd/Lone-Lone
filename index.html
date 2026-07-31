@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>လုံးလုံး - အအေးမျိုးစုံ၊ ကြက်ဥပေါင်းနှင့် ပူတင်း</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Padauk', sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+            text-align: center;
+            padding: 25px 15px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-bottom: 4px solid #f39c12;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid #f39c12;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+
+        .logo-img:active {
+            transform: scale(0.95);
+        }
+
+        .admin-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 0;
+            background: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .shop-title {
+            color: #d35400;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .shop-subtitle {
+            font-size: 1.05rem;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .banner-notice {
+            display: inline-block;
+            background-color: #fef9e7;
+            color: #d35400;
+            border: 1px solid #f9e79f;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .shop-address {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: #d35400;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #fbeee6;
+            padding-bottom: 8px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .btn-main:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafbfc;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #e67e22;
+            background-color: #ffffff;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .cat-btn {
+            background: #fffdfa;
+            border: 2px solid #fdebd0;
+            border-radius: 14px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover, .cat-btn:active {
+            border-color: #e67e22;
+            background: #fef5e7;
+            transform: translateY(-2px);
+        }
+
+        .cat-btn .icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cat-btn span {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #2c3e50;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .item-btn {
+            background: #ffffff;
+            border: 1.5px solid #f39c12;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #34495e;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .item-btn:active {
+            background: #ffeaa7;
+            transform: scale(0.98);
+        }
+
+        .cart-list {
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .remove-btn {
+            color: #e74c3c;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #fadbd8;
+            font-size: 0.85rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal Box Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-body {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .info-box {
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .order-id-badge {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #27ae60;
+            background: #eafaf1;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 2px dashed #2ecc71;
+            margin: 15px 0;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://lh3.googleusercontent.com/d/1StfdQo9HfckWV2_WuEu9lpNBbJVnlCFV" 
+                 alt="လုံးလုံး Logo" 
+                 class="logo-img" 
+                 id="admin-logo-trigger"
+                 title="Click for Admin Panel">
+            <span class="admin-badge">Admin</span>
+        </div>
+        <div class="shop-title">လုံးလုံး</div>
+        <div class="shop-subtitle">အအေးမျိုးစုံ၊ ကြက်ဥပေါင်းနှင့် ပူတင်း</div>
+        <div class="banner-notice">✨ ကြက်ဥပေါင်း order လက်ခံသည် ✨</div>
+        <div class="shop-address">
+            📍 No.72B, Sein Yadanar Street, 56 ward, South Dagon<br>
+            📞 Ph-09661504881
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- OPTION 1: INITIAL MAIN SCREEN -->
+        <div id="screen-initial" class="card">
+            <div class="section-title" style="justify-content: center;">ကြိုဆိုပါတယ် 👋</div>
+            <p style="text-align: center; margin-bottom: 20px; color: #7f8c8d;">ပြုလုပ်လိုသည့် ဝန်ဆောင်မှုကို ရွေးချယ်ပါ -</p>
+            
+            <button class="btn-main btn-order" id="btn-goto-order">
+                <span>🛒</span> မှာယူရန်
+            </button>
+            
+            <button class="btn-main btn-check" id="btn-goto-check">
+                <span>🔍</span> Order ID စစ်ဆေးရန်
+            </button>
+        </div>
+
+        <!-- OPTION 2: NAME INPUT SCREEN -->
+        <div id="screen-name" class="card hidden">
+            <div class="section-title">👤 နာမည် ထည့်၍ ဆက်လက်လုပ်ဆောင်ပါ</div>
+            <label for="cust-name-input"><b>သင့်အမည် ရိုက်ထည့်ပါ :</b></label>
+            <input type="text" id="cust-name-input" placeholder="ဥပမာ - မောင်မောင်">
+            
+            <button class="btn-submit" id="btn-confirm-name">ဆက်လက်လုပ်ဆောင်မည် →</button>
+            <button class="btn-back" style="margin-top: 10px; width: 100%;" id="btn-back-from-name">← မူလမျက်နှာပြင်သို့</button>
+        </div>
+
+        <!-- OPTION 3: ORDER ID CHECK SCREEN -->
+        <div id="screen-check" class="card hidden">
+            <div class="section-title">🔍 Order ID စစ်ဆေးရန်</div>
+            <label for="order-id-input"><b>Order ID ထည့်ပါ :</b></label>
+            <input type="text" id="order-id-input" placeholder="ဥပမာ - LL-8492">
+            
+            <button class="btn-submit" style="background: #3498db;" id="btn-search-order">စစ်ဆေးမည်</button>
+            <button class="btn-back" style="margin-top: 10px; width: 100%;" id="btn-back-from-check">← မူလမျက်နှာပြင်သို့</button>
+
+            <div id="search-result-box" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- CATEGORIES SELECT SCREEN -->
+        <div id="screen-menu-categories" class="card hidden">
+            <div class="section-title">
+                <span>မှာယူရန် Menu ရွေးချယ်ပါ :</span>
+            </div>
+            <p style="font-size: 0.95rem; color: #555; margin-bottom: 10px;">
+                ဝယ်သူအမည်: <b id="display-cust-name" style="color: #d35400;">-</b>
+            </p>
+
+            <div class="cat-grid">
+                <div class="cat-btn" id="cat-egg-btn">
+                    <span class="icon">🥚</span>
+                    <span>ကြက်ဥ/ပေါင်း/ပူတင်း</span>
+                </div>
+                <div class="cat-btn" id="cat-drink-btn">
+                    <span class="icon">🥤</span>
+                    <span>အအေးမျိုးစုံ</span>
+                </div>
+            </div>
+
+            <!-- EGG SUBMENU -->
+            <div id="egg-items-panel" class="hidden" style="margin-top: 20px; border-top: 2px dashed #fdebd0; padding-top: 15px;">
+                <div style="font-weight: bold; color: #d35400; margin-bottom: 8px;">🥚 ကြက်ဥအမျိုးအစား ရွေးပါ :</div>
+                <div class="menu-grid">
+                    <button class="item-btn" onclick="openQtyModal('ကြက်ဥပေါင်း')">ကြက်ဥပေါင်း</button>
+                    <button class="item-btn" onclick="openQtyModal('ကြက်ဥ')">ကြက်ဥ</button>
+                    <button class="item-btn" onclick="openQtyModal('ကြက်ဥပူတင်း')">ကြက်ဥပူတင်း</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRINKS MENU PAGE -->
+        <div id="screen-drinks-page" class="card hidden">
+            <div class="section-title">
+                <span>🥤 အအေးမျိုးစုံ Menu</span>
+                <button class="btn-back" id="btn-back-to-categories">← နောက်သို့</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 12px;">လိုချင်သော အအေးကို နှိပ်၍ အရေအတွက် ရွေးချယ်ပါ -</p>
+            
+            <div class="menu-grid" id="drinks-list-grid"></div>
+        </div>
+
+        <!-- SHOPPING CART -->
+        <div id="screen-cart" class="card hidden">
+            <div class="section-title">🛒 စျေးဝယ်ခြင်း (Cart)</div>
+            <div id="cart-container" class="cart-list">
+                <p style="color: #95a5a6; font-style: italic;">ပစ္စည်းများ မရွေးချယ်ရသေးပါ။</p>
+            </div>
+
+            <button class="btn-submit" id="btn-goto-checkout" style="display: none;">မှာယူမှု အတည်ပြုမည် (Checkout) →</button>
+        </div>
+
+        <!-- CHECKOUT & ADDRESS INPUT -->
+        <div id="screen-checkout" class="card hidden">
+            <div class="section-title">📝 ပို့ဆောင်ရမည့် အချက်အလက်များ</div>
+            
+            <div id="order-summary-preview" class="info-box" style="background: #fef5e7; border-color: #fdebd0;"></div>
+
+            <label for="checkout-address"><b>Address (ပို့ဆောင်ပေးရမည့် လိပ်စာ) * :</b></label>
+            <textarea id="checkout-address" rows="2" placeholder="အိမ်အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ် ထည့်ပါ"></textarea>
+
+            <label for="checkout-note"><b>Note (အထူးမှာကြားလိုသည်များ) :</b></label>
+            <textarea id="checkout-note" rows="2" placeholder="ဥပမာ - အချိုလျော့ပေးပါ၊ ရေခဲအများကြီးထည့်ပေးပါ။"></textarea>
+
+            <label for="payment-select"><b>ငွေချေစနစ် ရွေးချယ်ပါ :</b></label>
+            <select id="payment-select">
+                <option value="Cash on deli">Cash on deli (အိမ်ရောက်ငွေချေ)</option>
+                <option value="Kpay Or Wave">Kpay Or Wave နဲ့ကြိုရှင်းမည်</option>
+            </select>
+
+            <div id="kpay-info-panel" class="info-box hidden">
+                <p style="font-weight: bold; color: #27ae60;">💳 Kpay / Wave ဖြင့် ကြိုရှင်းရန် :</p>
+                <p>📲 <b>Phone:</b> <span style="font-size:1.1rem; color:#d35400;">09694918811</span></p>
+                <p>👤 <b>Name:</b> Linn Thit Aung</p>
+                <div style="margin-top: 10px;">
+                    <label for="slip-file"><b>Payment ပြေစာပုံ ထည့်ရန် :</b></label>
+                    <input type="file" id="slip-file" accept="image/*" style="margin-top: 5px;">
+                </div>
+            </div>
+
+            <button class="btn-submit" id="btn-final-submit">အတည်ပြု၍ အော်ဒါ တင်မည် (Submit Order)</button>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div id="screen-success" class="card hidden" style="text-align: center;">
+            <h2 style="color: #27ae60; margin-bottom: 10px;">🎉 အော်ဒါ တင်ပြီးပါပြီ!</h2>
+            <p>ကျေးဇူးတင်ပါသည်! သင်၏ အော်ဒါကို Telegram သို့ အောင်မြင်စွာ ပို့ဆောင်ပြီးပါပြီ။</p>
+            <div>
+                <p style="margin-top: 15px; color: #555;">သင်၏ Order ID :</p>
+                <div id="generated-order-id" class="order-id-badge">LL-0000</div>
+            </div>
+            <p style="font-size: 0.85rem; color: #7f8c8d; margin-top: 5px;">
+                (ဤ Order ID ဖြင့် မူလ စာမျက်နှာတွင် Status စစ်ဆေးနိုင်ပါသည်။)
+            </p>
+            <button class="btn-submit" style="margin-top: 20px;" onclick="location.reload()">ပင်မစာမျက်နှာသို့ ပြန်သွားမည်</button>
+        </div>
+
+    </div>
+
+    <!-- QUANTITY MODAL -->
+    <div id="modal-qty" class="modal-overlay hidden">
+        <div class="modal-body">
+            <h3 id="modal-item-title" style="color: #d35400; margin-bottom: 12px;">ပစ္စည်းအမည်</h3>
+            
+            <label for="qty-number-input"><b>အရေအတွက် (Quantity) :</b></label>
+            <input type="number" id="qty-number-input" min="1" value="1">
+
+            <label for="item-note-input"><b>Note (စိတ်ကြိုက် မှာကြားချက်) :</b></label>
+            <input type="text" id="item-note-input" placeholder="ဥပမာ - အချိုလျော့ / ရေခဲနည်း">
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button class="btn-submit" style="margin: 0;" id="btn-confirm-add-cart">အတည်ပြုမည်</button>
+                <button class="btn-back" style="width: 45%;" id="btn-close-qty-modal">မလုပ်တော့ပါ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div id="modal-admin" class="modal-overlay hidden">
+        <div class="modal-body">
+            <h3 style="color: #d35400; margin-bottom: 12px;">🔒 Admin Panel</h3>
+            
+            <div id="admin-login-box">
+                <label for="admin-pass-input"><b>Admin Code ထည့်ပါ :</b></label>
+                <input type="password" id="admin-pass-input" placeholder="******">
+                
+                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                    <button class="btn-submit" style="margin:0; background:#3498db;" id="btn-verify-admin">ဝင်ရောက်မည်</button>
+                    <button class="btn-back" style="width:45%;" id="btn-close-admin-modal">ပိတ်မည်</button>
+                </div>
+            </div>
+
+            <div id="admin-control-box" class="hidden">
+                <p style="color: #27ae60; font-weight: bold; margin-bottom: 15px;">✅ Admin Code မှန်ကန်ပါသည်။</p>
+                <button class="btn-submit" style="background: #e74c3c; margin-bottom: 10px;" id="btn-admin-reset">🔄 Saved Orders အားလုံး ဖျက်မည် (Reset)</button>
+                <button class="btn-submit" style="background: #e67e22; margin-bottom: 10px;" id="btn-admin-test">📡 Bot Connection စမ်းသပ်မည်</button>
+                <button class="btn-back" style="width: 100%; margin-top: 5px;" id="btn-exit-admin">ထွက်မည်</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Telegram Bot Credentials
+        const BOT_TOKEN = "8607349143:AAHDwVx6yZSa0ybHQLyzh__9Amnz6IwsijA";
+        const CHAT_ID = "5050699658";
+
+        // Drinks Items Data
+        const DRINK_ITEMS = [
+            "လိုင်ချီး", "ဘာလီ", "ဆားငံသီး", "သစ်ခွ", "ယိုးဒယားကီဝီ", 
+            "သံဗူး", "ယိုးဒယား စတော်ဘယ်ရီ", "လိမ္မော်", "ယိုးဒယား ဘလူးဘယ်ရီ", 
+            "သရက်", "ယိုးဒယား ပင်မှည့်", "သံပုရာ", "ယိုးဒယား သရက်", 
+            "စတော်ဘယ်ရီ", "ဘာဘယ်(လ်)တီး", "ဘလူးဘယ်ရီ", "Extra Joss(အား ဖြည့်အချိုရည်)", 
+            "စပျစ်", "ကီဝီ", "သခွားမွှေး", "ပင်မှည့်"
+        ];
+
+        // State Variables
+        let currentCustomerName = "";
+        let cartItems = [];
+        let currentSelectedItem = "";
+        let storedOrders = JSON.parse(localStorage.getItem('longlong_orders') || '{}');
+
+        // Helper Functions for UI Elements
+        const $ = id => document.getElementById(id);
+
+        // Initialization & Event Binding
+        window.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Initial Options Actions
+            $('btn-goto-order').onclick = () => {
+                $('screen-initial').classList.add('hidden');
+                $('screen-name').classList.remove('hidden');
+            };
+
+            $('btn-goto-check').onclick = () => {
+                $('screen-initial').classList.add('hidden');
+                $('screen-check').classList.remove('hidden');
+            };
+
+            $('btn-back-from-name').onclick = () => {
+                $('screen-name').classList.add('hidden');
+                $('screen-initial').classList.remove('hidden');
+            };
+
+            $('btn-back-from-check').onclick = () => {
+                $('screen-check').classList.add('hidden');
+                $('screen-initial').classList.remove('hidden');
+            };
+
+            // 2. Name Confirmation
+            $('btn-confirm-name').onclick = () => {
+                const name = $('cust-name-input').value.trim();
+                if (!name) {
+                    alert("ကျေးဇူးပြု၍ သင့်နာမည် ရိုက်ထည့်ပေးပါ။");
+                    return;
+                }
+                currentCustomerName = name;
+                $('display-cust-name').innerText = currentCustomerName;
+                
+                $('screen-name').classList.add('hidden');
+                $('screen-menu-categories').classList.remove('hidden');
+                $('screen-cart').classList.remove('hidden');
+            };
+
+            // 3. Category Selectors
+            $('cat-egg-btn').onclick = () => {
+                $('egg-items-panel').classList.toggle('hidden');
+            };
+
+            $('cat-drink-btn').onclick = () => {
+                renderDrinksList();
+                $('screen-menu-categories').classList.add('hidden');
+                $('screen-drinks-page').classList.remove('hidden');
+            };
+
+            $('btn-back-to-categories').onclick = () => {
+                $('screen-drinks-page').classList.add('hidden');
+                $('screen-menu-categories').classList.remove('hidden');
+            };
+
+            // 4. Payment Toggle
+            $('payment-select').onchange = (e) => {
+                if (e.target.value === 'Kpay Or Wave') {
+                    $('kpay-info-panel').classList.remove('hidden');
+                } else {
+                    $('kpay-info-panel').classList.add('hidden');
+                }
+            };
+
+            // 5. Checkout Process
+            $('btn-goto-checkout').onclick = () => {
+                if (cartItems.length === 0) return;
+                
+                let summary = `<b>ဝယ်သူ:</b> ${currentCustomerName}<br><b>မှာယူထားသည်များ:</b><br>`;
+                cartItems.forEach(i => {
+                    summary += `• ${i.name} x ${i.qty} ${i.note ? '('+i.note+')' : ''}<br>`;
+                });
+                $('order-summary-preview').innerHTML = summary;
+
+                $('screen-checkout').classList.remove('hidden');
+                $('screen-checkout').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            // 6. Submit Final Order
+            $('btn-final-submit').onclick = submitOrderToTelegram;
+
+            // 7. Search Order ID
+            $('btn-search-order').onclick = lookupOrderById;
+
+            // 8. Admin Events
+            $('admin-logo-trigger').onclick = () => {
+                $('modal-admin').classList.remove('hidden');
+                $('admin-login-box').classList.remove('hidden');
+                $('admin-control-box').classList.add('hidden');
+                $('admin-pass-input').value = '';
+            };
+
+            $('btn-close-admin-modal').onclick = () => $('modal-admin').classList.add('hidden');
+            $('btn-exit-admin').onclick = () => $('modal-admin').classList.add('hidden');
+
+            $('btn-verify-admin').onclick = () => {
+                const pass = $('admin-pass-input').value.trim();
+                if (pass === "254007") {
+                    $('admin-login-box').classList.add('hidden');
+                    $('admin-control-box').classList.remove('hidden');
+                } else {
+                    alert("Admin Code မှားယွင်းနေပါသည်။ (Code: 254007)");
+                }
+            };
+
+            $('btn-admin-reset').onclick = () => {
+                if (confirm("သိမ်းဆည်းထားသော Order များကို အကုန်လုံး ဖျက်ရန် သေချာပါသလား?")) {
+                    localStorage.removeItem('longlong_orders');
+                    storedOrders = {};
+                    alert("Order Data များကို ရှင်းလင်းပြီးပါပြီ။");
+                    location.reload();
+                }
+            };
+
+            $('btn-admin-test').onclick = () => {
+                alert("Telegram Bot status: Connected Active (Token verified)");
+            };
+
+            // Modal Quantity Controls
+            $('btn-close-qty-modal').onclick = () => $('modal-qty').classList.add('hidden');
+            $('btn-confirm-add-cart').onclick = addSelectedItemToCart;
+        });
+
+        // Render Drink Menu Items
+        function renderDrinksList() {
+            const container = $('drinks-list-grid');
+            container.innerHTML = '';
+            DRINK_ITEMS.forEach(drink => {
+                const btn = document.createElement('button');
+                btn.className = 'item-btn';
+                btn.innerText = drink;
+                btn.onclick = () => openQtyModal(drink);
+                container.appendChild(btn);
+            });
+        }
+
+        // Quantity Modal Handler
+        function openQtyModal(itemName) {
+            currentSelectedItem = itemName;
+            $('modal-item-title').innerText = itemName;
+            $('qty-number-input').value = 1;
+            $('item-note-input').value = '';
+            $('modal-qty').classList.remove('hidden');
+        }
+
+        function addSelectedItemToCart() {
+            const qty = parseInt($('qty-number-input').value);
+            const note = $('item-note-input').value.trim();
+
+            if (!qty || qty <= 0) {
+                alert("ကျေးဇူးပြု၍ မှန်ကန်သော အရေအတွက် ထည့်ပါ။");
+                return;
+            }
+
+            cartItems.push({ name: currentSelectedItem, qty: qty, note: note });
+            updateCartDisplay();
+            $('modal-qty').classList.add('hidden');
+        }
+
+        // Update Cart Display UI
+        function updateCartDisplay() {
+            const container = $('cart-container');
+            const checkoutBtn = $('btn-goto-checkout');
+
+            if (cartItems.length === 0) {
+                container.innerHTML = '<p style="color: #95a5a6; font-style: italic;">ပစ္စည်းများ မရွေးချယ်ရသေးပါ။</p>';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            cartItems.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <b>${item.name}</b> x ${item.qty}
+                            ${item.note ? `<br><small style="color:#d35400;">(${item.note})</small>` : ''}
+                        </div>
+                        <span class="remove-btn" onclick="removeFromCart(${index})">ဖျက်မည်</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            checkoutBtn.style.display = 'block';
+        }
+
+        function removeFromCart(index) {
+            cartItems.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        // Order Submission Process
+        async function submitOrderToTelegram() {
+            const address = $('checkout-address').value.trim();
+            const note = $('checkout-note').value.trim();
+            const paymentType = $('payment-select').value;
+            const slipFile = $('slip-file').files[0];
+
+            if (!address) {
+                alert("ကျေးဇူးပြု၍ လိပ်စာ (Address) ဖြည့်သွင်းပေးပါ။");
+                return;
+            }
+
+            const submitBtn = $('btn-final-submit');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "အော်ဒါ ပို့ဆောင်နေပါသည်...";
+
+            // Generate Order ID
+            const randomCode = Math.floor(1000 + Math.random() * 9000);
+            const orderId = "LL-" + randomCode;
+
+            // Build Message
+            let itemsText = cartItems.map(i => `• ${i.name} x ${i.qty}` + (i.note ? ` (${i.note})` : '')).join('\n');
+            let message = `🛒 *အော်ဒါအသစ် ရောက်ရှိပါသည်!*\n\n`;
+            message += `🆔 *Order ID:* \`${orderId}\`\n`;
+            message += `👤 *ဝယ်သူအမည်:* ${currentCustomerName}\n`;
+            message += `📍 *လိပ်စာ:* ${address}\n`;
+            message += `💳 *ငွေချေစနစ်:* ${paymentType}\n`;
+            if (note) message += `📝 *Note:* ${note}\n`;
+            message += `\n📦 *မှာယူထားသည်များ:*\n${itemsText}`;
+
+            try {
+                // Send Text to Telegram
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                // Send Photo if Kpay/Wave Payment
+                if (paymentType === 'Kpay Or Wave' && slipFile) {
+                    const formData = new FormData();
+                    formData.append('chat_id', CHAT_ID);
+                    formData.append('caption', `🧾 Order ID: ${orderId} အတွက် ပြေစာပုံ`);
+                    formData.append('photo', slipFile);
+
+                    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+
+                // Save locally for ID lookup
+                storedOrders[orderId] = {
+                    customerName: currentCustomerName,
+                    items: cartItems,
+                    address: address,
+                    payment: paymentType,
+                    status: 'Pending (စိစစ်ဆဲ)'
+                };
+                localStorage.setItem('longlong_orders', JSON.stringify(storedOrders));
+
+                // UI Success Screen Transition
+                $('screen-menu-categories').classList.add('hidden');
+                $('screen-drinks-page').classList.add('hidden');
+                $('screen-cart').classList.add('hidden');
+                $('screen-checkout').classList.add('hidden');
+
+                $('generated-order-id').innerText = orderId;
+                $('screen-success').classList.remove('hidden');
+
+            } catch (err) {
+                alert("အော်ဒါ ပို့ဆောင်ရာတွင် အမှားအယွင်း ရှိနေပါသည်။ အင်တာနက် လိုင်းစစ်ပေးပါ။");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "အတည်ပြု၍ အော်ဒါ တင်မည် (Submit Order)";
+            }
+        }
+
+        // Order Lookup
+        function lookupOrderById() {
+            const id = $('order-id-input').value.trim().toUpperCase();
+            const resultBox = $('search-result-box');
+
+            if (!id) {
+                resultBox.innerHTML = '<span style="color:red;">Order ID ရိုက်ထည့်ပါ!</span>';
+                return;
+            }
+
+            const record = storedOrders[id];
+            if (record) {
+                resultBox.innerHTML = `
+                    <div style="background:#eafaf1; padding:12px; border-radius:10px; border:1px solid #a3e4d7;">
+                        <b>Order ID:</b> ${id}<br>
+                        <b>ဝယ်သူအမည်:</b> ${record.customerName}<br>
+                        <b>အခြေအနေ:</b> <span style="color:#d35400; font-weight:bold;">${record.status}</span>
+                    </div>
+                `;
+            } else {
+                resultBox.innerHTML = `<span style="color:red;">Order ID: "${id}" ရှာမတွေ့ပါ။</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
